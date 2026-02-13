@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %} Post Details{% endblock title %}
+
+
+{% block Content %}
+<div class="jumbotron jumbotron-fluid">
+    <div class="container">
+
+        <!--Latest Blogs-->
+        <div class="container bg-white">
+            <hr>
+            <div class="row" style="padding:20px ;">
+                <div class="col-lg-3">
+                    <img src="{{ object.author.profile.image.url }}" class="img-thumbnail">
+                </div>
+                <div class="col-lg-9" style="text-align:center;">
+                    <h1>{{ object.title }}</h1>
+                    <br>
+                    <h3><a style="text-decoration: none;"
+                            href="{% url 'user-posts' object.author.username %}">{{ object.author }}</a>
+                    </h3>
+                    <small class="text-muted">{{ object.date_posted|date:"F d, Y" }}</small>
+                    <br>
+                    <br>
+                    <p class='lead' style="text-align: justify;font-size: larger;">
+                        <b>{{ object.content }}
+                        </b>
+                    </p>
+                    <br>
+                    {% if object.author == user %}
+                    <div>
+                        <a class="btn btn-secondary btn-sm mt-1 mb-1"
+                            href="{% url 'post-update' object.id %}">Update</a>
+                        <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'post-delete' object.id %}">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <hr>
+            <br>
+
+        </div>
+    </div>
+</div>
+{% endblock Content %}

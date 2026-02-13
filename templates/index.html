@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+
+{% block title %} Study Mantra {% endblock title %}
+
+
+{% block Content %}
+<!--ImageBackground-->
+<div class="container-fluid">
+  <div class="card bg-dark text-white">
+    <img src="/static/images/frontpage.jfif" width=500 height=500 class="card-img" alt="...">
+    <div class="card-img-overlay">
+      <h3 style="text-align: center;">Why Study Mantra ?</h3>
+      <h5 class="card-title">Awesome Solutions</h5>
+      <p class="card-text">Study Mantra will provide you video solutions that will blow all your doubts away - Always!
+      </p>
+      <br>
+      <h5 class="card-title">Best In Class Experts</h5>
+      <p class="card-text">No matter where you are you will have access to the best in class subject matter experts!
+      </p>
+      <br>
+      <h5 class="card-title">Instant Solution</h5>
+      <p class="card-text">Get an awesome video solution Instantly - within seconds!</p>
+      <br>
+      <h5 class="card-title">Browse All Videos</h5>
+      <p class="card-text">Browse thousands of other video solutions for your class - we keep adding new videos
+        everyday!</p>
+      <br>
+    </div>
+  </div>
+</div>
+
+<!--Component News-->
+<div class=" container" id="container2">
+  <div style="text-align: center;">
+    <br>
+    <hr>
+    <h1>!!!! Latest Study Updates !!!!</h1>
+    <!-- <img src="https://source.unsplash.com/538x450/?students"> -->
+  </div>
+  {% for ne in news %}
+  <hr>
+  <br>
+  <div class="row justify-content-md-center">
+    <div class="col col-lg-6">
+      <h2>{{ne.title}}</h2>
+      <p class="lead">{{ne.news}}
+        <br>
+        <br>
+      </p>
+    </div>
+    <div class=" col col-lg-6">
+      <img src="{{ne.photo.url}}">
+    </div>
+  </div>
+  <br>
+  {% endfor %}
+</div>
+{% endblock Content %}

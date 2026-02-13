@@ -1,0 +1,39 @@
+{% extends 'base_class.html' %}
+
+
+{% block title %}
+Class 8 Videos
+{% endblock %}
+
+
+{% block class-number %}
+8
+{% endblock class-number %}
+
+
+{% block Class %}
+<div class="row row-cols-1 row-cols-md-2">
+    {% for cl in class8 %}
+    <div class="col mb-4">
+        <div class="container card">
+            <br>
+            <h5 class="card-title">Subject Name - {{cl.Subject}} </h5>
+            <br>
+            <h5 class="card-title">Problem - {{cl.question}} </h5>
+            <br>
+            <div class="embed-responsive embed-responsive-16by9">
+                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/{{cl.video_ending_code}}"
+                    allowfullscreen></iframe>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Description - </h5>
+                <p class="card-text"> {{cl.description}} </p>
+                <br>
+                <h5 class="card-title">Date Posted - {{cl.date_posted}} </h5>
+                <br>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
